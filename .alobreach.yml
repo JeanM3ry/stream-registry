@@ -1,0 +1,16 @@
+# Alobreach configuration for this fork (every key is optional).
+ecosystem: maven
+java: 17
+build: "mvn -B -ntp -DskipTests -Djib.skip install -pl !it,!state/it"
+# The two integration-test modules start Kafka through Testcontainers, which needs a Docker daemon the runner
+# container does not have. Every other module's tests run.
+test: "mvn -B -ntp -Djib.skip install -pl !it,!state/it"
+capture:
+  enabled: false
+model:
+  provider: anthropic
+  model: claude-opus-5-5
+share_outcomes: false
+limits:
+  max_files_changed: 15
+  max_lines_changed: 400
